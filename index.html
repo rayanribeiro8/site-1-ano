@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro 1 Año 💕</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Efeito dos corações caindo */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: fall 5s linear forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="musica" src="music/kadar-cruiser_nicky-jam-hasta-el-amanecer.mp3" autoplay loop></audio>
+    <button onclick="document.getElementById('musica').play()">Tocar música 💕</button>
+
+    <div class="container">
+        <h1>🌸 1 Año de Amor 🌸</h1>
+        <div class="flor" onclick="abrirMensagem()">
+            <div class="petala petala1"></div>
+            <div class="petala petala2"></div>
+            <div class="petala petala3"></div>
+            <div class="petala petala4"></div>
+            <div class="miolo"></div>
+            <div class="texto-flor">Haz un Click🌸</div> <!-- NOVO -->
+        </div>
+
+        <div class="mensagem" id="mensagem">
+            <h2>💖 Para el amor de mi vida todaaa 💖</h2>
+            <p>
+                Hoy hace exactamente un año que tuve la suerte de conocerte,
+                y desde entonces mi vida cambió por completo.
+                Cada detalle tuyo me encanta: tu cabello rizado que me fascina,
+                tus ojos hermosos que parecen iluminar todo a tu alrededor, tu piel morena...
+                Pero no es solo tu belleza lo que me conquistó, es tu manera dulce de ser,
+                tu risa, tu compañía, y hasta esos cambios de humor que a veces me estresan, pero que te hacen única.
+                Eres mi sueño hecho realidad, todo lo que siempre quise.
+                Mi princesa, mi inspiración, mi pasión.
+                Me enamoré no solo de tu belleza, sino sobre todo de tu corazón y de la forma increíble en que eres.
+                Y sí, te deseo y muchooooooooo!!!
+                Pero no solo en un sentido pasional, sino que te deseo aquí, en lo simple y lo cotidiano.
+                Quiero que seamos ese equipo que se ríe cocinando juntos,
+                que se agarra de la mano juntos mismo que no te guste eso jajjajajajaja,
+                que se cuenta cómo le fue en el día aunque haya sido aburrido.
+                Quiero escucharte hablar de tus sueños y hacer parte de ellos.
+                No te prometo un cuento de hadas, porque la vida real no es así.
+                Pero sí te prometo que voy a estar a tu lado en los días buenos y en los malos, así como siempre estuve,
+                Que vamos a construir algo nuestro, auténtico y sincero.
+                Que tu “para siempre” quiero que sea conmigo.
+                Eres la persona que me hace querer mejorar, que le da calma a mis días y emoción a mis noches.
+                Gracias por existir en mi vida y por hacerme tan feliz.
+                TE AMO MUCHO MI VIDA💞 ❤️‍🔥
+                
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Função da flor
+        function abrirMensagem() {
+            document.getElementById('mensagem').classList.toggle('mostrar');
+        }
+
+        // Função dos corações caindo
+        function criarCoracao() {
+            const coracao = document.createElement('div');
+            coracao.classList.add('heart');
+            coracao.innerText = '💖';
+            coracao.style.left = Math.random() * 100 + 'vw';
+            coracao.style.fontSize = Math.random() * 20 + 15 + 'px';
+            coracao.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(coracao);
+
+            setTimeout(() => {
+                coracao.remove();
+            }, 5000);
+        }
+
+        setInterval(criarCoracao, 300); // frequência dos corações
+    </script>
+</body>
+</html>
